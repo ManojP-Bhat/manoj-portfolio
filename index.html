@@ -8,6 +8,7 @@
 <meta property="og:title" content="Manoj P Bhat — Aspiring Software Engineer">
 <meta property="og:description" content="Java · Spring Boot · Data Structures &amp; Algorithms. Projects, skills and coding profiles.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://manojp-bhat.github.io/manoj-portfolio/manoj.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b3d66">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d66'/%3E%3Ctext x='32' y='42' font-size='26' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23fff'%3EMB%3C/text%3E%3C/svg%3E">
@@ -93,15 +94,91 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a:hover{color:var(--mid)}
 #top{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--sh)}#top.show{opacity:1;pointer-events:auto}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
-@media (max-width:860px){.hg,.feat,.two{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.two{gap:40px}
+/* ================= Visual enhancements ================= */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mid),#8b5cf6,var(--ember));z-index:60}
+header{transition:background .3s,box-shadow .3s}
+header.scrolled{background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 30px -20px rgba(11,61,102,.45)}
+.mark{background:linear-gradient(135deg,var(--deep),var(--mid) 60%,#8b5cf6);color:#fff;box-shadow:0 6px 16px -6px var(--mid);transition:transform .4s}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mid),var(--ember));transform:scaleX(0);transition:transform .25s}
+.links a:hover::after{transform:scaleX(1)}
+
+/* hero background */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 65% 40%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at 65% 40%,#000 25%,transparent 72%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);z-index:-2;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:440px;height:440px;background:var(--mid);top:-140px;right:-60px;opacity:.38}
+.b2{width:360px;height:360px;background:var(--ember);bottom:-160px;left:-120px;opacity:.22;animation-delay:-6s}
+.b3{width:280px;height:280px;background:#8b5cf6;top:35%;left:38%;opacity:.16;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.1)}100%{transform:translate(-40px,30px) scale(.94)}}
+
+/* hero text */
+h1 em{background:linear-gradient(90deg,var(--mid),#8b5cf6,var(--ember),var(--mid));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+.role{min-height:1.6em}
+.typed::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--ember);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.enter{opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* photo */
+.photo-wrap{animation:up .9s cubic-bezier(.2,.7,.2,1) forwards,float 6s ease-in-out 1s infinite;animation-delay:var(--d,0s),1.2s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.photo{position:relative;width:min(360px,78vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.photo::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px dashed var(--line);animation:spin 40s linear infinite reverse}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--mid),#8b5cf6,var(--ember),var(--mid));animation:spin 7s linear infinite;box-shadow:0 30px 60px -25px var(--mid)}
+.ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:inherit;filter:blur(26px);opacity:.45;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo img{position:relative;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;border:6px solid var(--bg);background:var(--soft);transition:transform .5s}
+.photo:hover img{transform:scale(1.03)}
+.badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;font:600 12.5px var(--mono);padding:8px 13px;border-radius:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--deep);border:1px solid var(--line);box-shadow:var(--sh);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--mid));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--mid)) 25%,transparent)}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.bd1{top:4%;left:-8%;--c:#e76f00}.bd2{top:16%;right:-10%;--c:#6db33f;animation-delay:-1.4s}.bd3{bottom:14%;left:-12%;--c:#2e7cd6;animation-delay:-2.8s}.bd4{bottom:0;right:-4%;--c:#8b5cf6;animation-delay:-2s}
+
+/* buttons */
+.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.btn.p{background:linear-gradient(135deg,var(--deep),var(--mid));border-color:transparent;color:#fff;position:relative;overflow:hidden}
+[data-theme=dark] .btn.p{background:linear-gradient(135deg,#2e7cd6,#8b5cf6)}
+.btn.p::after{content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);transition:left .7s}
+.btn.p:hover::after{left:140%}
+.btn.p:hover{box-shadow:0 14px 30px -12px var(--mid)}
+.btn.s:hover{transform:translateY(-2px)}
+.soc a{transition:transform .2s,color .2s,border-color .2s,background .2s}.soc a:hover{transform:translateY(-2px);background:var(--pale)}
+
+/* cards */
+.card{position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--mid) 16%,transparent),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{box-shadow:0 22px 44px -22px color-mix(in srgb,var(--mid) 55%,transparent)}
+.card>*{position:relative}
+.chip{transition:transform .2s,background .2s}.chip:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--mid) 20%,var(--pale))}
+.fact{transition:transform .3s,box-shadow .3s}.fact:hover{transform:translateY(-4px)}
+.fact b{background:linear-gradient(135deg,var(--deep),var(--mid));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.ide{transition:transform .4s,box-shadow .4s}.ide:hover{transform:translateY(-4px) rotate(-.4deg)}
+.diag .b{transition:transform .2s,border-color .2s}.diag .b:hover{transform:translateY(-2px);border-color:var(--ember)}
+
+/* about with code card */
+.ab{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+
+/* timeline dots */
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:-32px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--mid);box-shadow:0 0 0 5px color-mix(in srgb,var(--mid) 16%,transparent)}
+.pl a.card:hover .big{color:var(--mid)}
+#top{background:linear-gradient(135deg,var(--deep),var(--mid));color:#fff;border:0}
+
+@media (max-width:860px){.hg,.feat,.two{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.photo-wrap{order:-1;margin-bottom:10px}.photo{width:min(300px,70vw)}.facts{grid-template-columns:repeat(2,1fr)}.two{gap:40px}
 #menu{display:grid}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 16px}.links.open{display:flex}.links a{padding:12px}}
-@media (max-width:520px){section{padding:60px 0}.wrap{padding:0 18px}.brand span.n{display:none}.hero{padding-top:48px}.diag .row{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:520px){section{padding:60px 0}.wrap{padding:0 18px}.brand span.n{display:none}.hero{padding-top:48px}.diag .row{grid-template-columns:1fr}.badge{font-size:11px;padding:6px 10px}.bd1{left:-2%}.bd2{right:-4%}.bd3{left:-4%}.bd4{right:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.enter,.photo-wrap{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><nav aria-label="Main">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="hdr"><div class="wrap"><nav aria-label="Main">
 <a class="brand" href="#home"><div class="mark">MB</div><span class="n">Manoj P Bhat</span></a>
 <div class="links" id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#coding">Coding</a><a href="#certs">Credentials</a><a href="#contact">Contact</a></div>
 <button class="ib" id="theme" aria-label="Switch colour theme" title="Switch theme">◐</button>
@@ -109,19 +186,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </nav></div></header>
 
 <main id="main">
-<section class="hero" id="home"><div class="wrap">
+<section class="hero" id="home"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="wrap">
 <div class="hg">
 <div>
-<div class="kick"><i></i>Open to Java backend &amp; graduate software roles</div>
-<h1>Building backend systems with <em>Java</em> and Spring Boot.</h1>
-<div class="role">Aspiring Software Engineer · Java · Spring Boot · DSA</div>
-<p class="s">MCA student in Bengaluru with strong foundations in data structures, algorithms, OOP and multithreaded Java. I’m building a full-stack code-review platform with Spring Boot, MySQL and React, and I practise problem solving every day.</p>
-<div class="btns"><a class="btn p" href="#projects">View My Projects</a><a class="btn s"<a href="./Manoj_P_Bhat_Resume.pdf" download>
-    ↓ Download Resume
-</a><a class="btn s" href="#contact">Contact Me</a></div>
-<div class="soc"><a href="https://github.com/ManojP-Bhat" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/manojpb2004/" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/Manoj_P_Bhat/" target="_blank" rel="noopener">LeetCode</a><a href="https://takeuforward.org/profile/manoj_p_bhat" target="_blank" rel="noopener">TakeUForward</a><a href="https://www.hackerrank.com/profile/manojbhat488" target="_blank" rel="noopener">HackerRank</a></div>
+<div class="kick enter" style="--d:.05s"><i></i>Open to Java backend &amp; graduate software roles</div>
+<h1 class="enter" style="--d:.15s">Building backend systems with <em>Java</em> and Spring Boot.</h1>
+<div class="role enter" style="--d:.3s" aria-label="Aspiring Software Engineer · Java · Spring Boot · DSA"><span class="typed" id="typed" aria-hidden="true">Aspiring Software Engineer · Java · Spring Boot · DSA</span></div>
+<p class="s enter" style="--d:.4s">MCA student in Bengaluru with strong foundations in data structures, algorithms, OOP and multithreaded Java. I’m building a full-stack code-review platform with Spring Boot, MySQL and React, and I practise problem solving every day.</p>
+<div class="btns enter" style="--d:.5s"><a class="btn p" href="#projects">View My Projects</a><a class="btn s" href="./Manoj_P_Bhat_Resume.pdf" download>↓ Download Resume</a><a class="btn s" href="#contact">Contact Me</a></div>
+<div class="soc enter" style="--d:.6s"><a href="https://github.com/ManojP-Bhat" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/manojpb2004/" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/Manoj_P_Bhat/" target="_blank" rel="noopener">LeetCode</a><a href="https://takeuforward.org/profile/manoj_p_bhat" target="_blank" rel="noopener">TakeUForward</a><a href="https://www.hackerrank.com/profile/manojbhat488" target="_blank" rel="noopener">HackerRank</a></div>
 </div>
-<div class="ide rv" aria-label="Decorative code card"><div class="ib2"><span></span><span></span><span></span><b>ManojBhat.java</b></div>
+<div class="photo-wrap enter" style="--d:.25s">
+<div class="photo">
+<div class="ring" aria-hidden="true"></div>
+<img src="manoj.jpg" alt="Portrait of Manoj P Bhat" width="800" height="800" fetchpriority="high">
+<span class="badge bd1" aria-hidden="true"><i></i>Java</span>
+<span class="badge bd2" aria-hidden="true"><i></i>Spring Boot</span>
+<span class="badge bd3" aria-hidden="true"><i></i>MySQL</span>
+<span class="badge bd4" aria-hidden="true"><i></i>DSA daily</span>
+</div>
+</div>
+</div>
+<div class="facts rv"><div class="fact"><b data-count="8.65">8.65</b><span>MCA CGPA (in progress)</span></div><div class="fact"><b data-count="8.12">8.12</b><span>BCA CGPA</span></div><div class="fact"><b data-count="3">3</b><span>Projects built</span></div><div class="fact"><b data-count="3">3</b><span>Coding profiles</span></div></div>
+</div></section>
+
+<section class="soft" id="about"><div class="wrap"><div class="ab">
+<div class="rv"><div class="eyebrow">About me</div><h2>Strong foundations, building in the open</h2>
+<p class="lead" style="margin-bottom:0">I’m pursuing a Master of Computer Applications at SJB Institute of Technology (VTU), and I completed my BCA at Srinivas University in 2025. My base is data structures and algorithms, object-oriented programming and Java, including multithreading. I’m now applying it in a full-stack project with Spring Boot, MySQL and React, and I’ve built a machine learning model for transformer failure prediction. I use generative AI and prompt engineering to speed up code generation and debugging, and I’m aiming for Java backend and graduate software engineering roles.</p></div>
+<div class="ide rv" style="--d:.15s" aria-label="Decorative code card"><div class="ib2"><span></span><span></span><span></span><b>ManojBhat.java</b></div>
 <pre><span class="c">// MCA @ SJB Institute of Technology</span>
 <span class="k">public class</span> <span class="t">ManojBhat</span> <span class="k">implements</span> <span class="t">BackendDeveloper</span> {
   <span class="k">private final</span> <span class="t">String</span> role  = <span class="s2">"Aspiring Software Engineer"</span>;
@@ -134,14 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span class="f">practice</span>(DSA.<span class="f">daily</span>());
   }
 }</pre></div>
-</div>
-<div class="facts rv"><div class="fact"><b>8.65</b><span>MCA CGPA (in progress)</span></div><div class="fact"><b>8.12</b><span>BCA CGPA</span></div><div class="fact"><b>3</b><span>Projects built</span></div><div class="fact"><b>3</b><span>Coding profiles</span></div></div>
-</div></section>
-
-<section class="soft" id="about"><div class="wrap">
-<div class="eyebrow">About me</div><h2>Strong foundations, building in the open</h2>
-<p class="lead" style="margin-bottom:0">I’m pursuing a Master of Computer Applications at SJB Institute of Technology (VTU), and I completed my BCA at Srinivas University in 2025. My base is data structures and algorithms, object-oriented programming and Java, including multithreading. I’m now applying it in a full-stack project with Spring Boot, MySQL and React, and I’ve built a machine learning model for transformer failure prediction. I use generative AI and prompt engineering to speed up code generation and debugging, and I’m aiming for Java backend and graduate software engineering roles.</p>
-</div></section>
+</div></div></section>
 
 <section id="skills"><div class="wrap">
 <div class="eyebrow">Technical skills</div><h2>What I work with</h2>
@@ -221,9 +306,28 @@ function close(){l.classList.remove('open');m.setAttribute('aria-expanded','fals
 m.onclick=function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)};
 l.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
 var t=d.getElementById('top');t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
-addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
+var pb=d.getElementById('progress'),hdr=d.getElementById('hdr');
+function onScroll(){t.classList.toggle('show',scrollY>600);hdr.classList.toggle('scrolled',scrollY>10);
+var h=r.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// stagger cards inside each grid
+d.querySelectorAll('.grid').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*0.08)+'s')})});
+// mouse-follow glow on cards
+d.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-b.left)+'px');c.style.setProperty('--y',(e.clientY-b.top)+'px')})});
+// typing effect on the role line
+var ty=d.getElementById('typed');
+if(ty&&!still){var words=['Aspiring Software Engineer','Java Backend Developer','Spring Boot Enthusiast','DSA Problem Solver'],wi=0,ci=0,del=false;
+ty.textContent='';
+(function tick(){var w=words[wi];ty.textContent=w.slice(0,ci);
+if(!del&&ci<w.length){ci++;setTimeout(tick,70)}else if(!del){del=true;setTimeout(tick,1600)}
+else if(ci>0){ci--;setTimeout(tick,35)}else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300)}})()}
+// count-up for the fact numbers
+function countUp(el){var end=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,st=null;
+function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1300,1),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec);if(p<1)requestAnimationFrame(f)}
+requestAnimationFrame(f)}
 var els=d.querySelectorAll('.rv');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(x){io.observe(x)})}else{els.forEach(function(x){x.classList.add('in')})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(!still)e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(x){io.observe(x)})}else{els.forEach(function(x){x.classList.add('in')})}
 })();
 </script>
 </body>

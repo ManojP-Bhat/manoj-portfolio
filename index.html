@@ -130,7 +130,7 @@ h1 em{background:linear-gradient(90deg,var(--mid),#8b5cf6,var(--ember),var(--mid
 .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--mid),#8b5cf6,var(--ember),var(--mid));animation:spin 7s linear infinite;box-shadow:0 30px 60px -25px var(--mid)}
 .ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:inherit;filter:blur(26px);opacity:.45;z-index:-1}
 @keyframes spin{to{transform:rotate(360deg)}}
-.photo img{position:relative;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;border:6px solid var(--bg);background:var(--soft);transition:transform .5s}
+.photo img{position:relative;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;object-position:center top;border:6px solid var(--bg);background:var(--soft);transition:transform .5s}
 .photo:hover img{transform:scale(1.03)}
 .badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;font:600 12.5px var(--mono);padding:8px 13px;border-radius:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--deep);border:1px solid var(--line);box-shadow:var(--sh);white-space:nowrap;animation:bob 5s ease-in-out infinite}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--mid));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--mid)) 25%,transparent)}
